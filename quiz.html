@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How well do you know Joan</title>
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            background: #ffe6f2;
+            padding: 20px;
+
+        }
+
+        .box{
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px #ccc;
+        }
+        button{
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 10px;background: #ff4da6;
+            color: white;
+            font-size: 16px;
+            width: 100px;
+        }
+        button.hoover{
+            background: #e60073
+        }
+        h1{
+            color: #cc0066;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>❤️How well do you know Joan?</h1>
+    <p id="q">
+        Loading...
+    </p>
+    <div id="options"></div>
+    <p id="result"></p>
+    </div>
+
+    <script>
+        let questions=[
+            
+            { q:"1. What is my favourite activity?",options:["Sleeping","Reading","Coding"],answer:"Sleeping"},
+            { q:"2.What is my favourite color?",options:["Red","Blue","Pink"],answer:"Pink"},
+            { q:"3.Whats my favourite food?",options:["Rice","Macron","Irish"],answer:"Irish"},
+            { q:"4.What is my favourite app?",options:["Tiktok","Whatsapp","Twitter"],answer:"Whatsapp"},
+            { q:"5.Who  is my favourite actor",options:["Clinton","Okusaga","Moris"],answer:"Okusaga"},
+            { q:"6.What is my favourite book?",options:["Broken","Oliver Twist","Ruins of a Star"],answer:"Broken"},
+            { q:"7.Who is my favourite Alumni?",options:["Tracy","Noah","Elias"],answer:"Tracy"},
+            { q:"8.What is my favourite hobby?",options:["Swimming","Travelling","Playing games"],answer:"Travelling"},
+            { q:"9.What is my favourite subject?",options:["Physics","Economics","Mathematics"],answer:"Economics"},
+            { q:"10.What is my favourite hangout?",options:["Park","Home","Mall"],answer:"Park"},
+         ];
+        let current=0, score=0;
+        function show(){
+document.getElementById("result") .innerHTML="";
+let qq=questions[current];
+ducument.getElementById("q") .innerHTML =qq.q;
+let html="";
+qq.options.forEach(o=>{
+    html+='<button onclick="check('${o}')">${o}</button>';
+   });
+document.getElementById("options").innerHTML=html;
+
+
+
+
+}
+
+    
+    function check(ans){
+        if(ans===questions[current].answer){score++; alert("Correct!🎉🎉")}
+        else{alert("Oops! Wrong🥲 The answer was"+questions[current].answer);}
+        current++;
+        if(current<questions.length){show();}
+        else{
+            document.getElementById("q").innerHTML="Finished🎉🎉🎉🎉";
+            document.getElementById("options").innerHTML="";
+            document.getElementById("results").innerHTML='You scored ${score} / 10 <br>${score===10?"You know Joan PERFECTLY!😊":"You need a hung out with Joan more often!😂"}'
+        }
+    }
+    show();
+ </script>
+</body>
+</html>
